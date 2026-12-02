@@ -1,0 +1,11 @@
+surveillance_week,country,region_name,predicted_risk_index,calibrated_prob,risk_tier,observed_confirmed_outbreak,verification_date,reporting_authority,verification_status
+2026-08-03,USA,North Dakota,94.2,0.508,CRITICAL,1,2026-08-10,USDA APHIS Lab,CONFIRMED_POSITIVE
+2026-08-03,USA,Michigan,91.5,0.502,CRITICAL,1,2026-08-09,Michigan Dept Ag,CONFIRMED_POSITIVE
+2026-08-03,NL,Gelderland,84.1,0.492,CRITICAL,1,2026-08-08,NVWA Reference Lab,CONFIRMED_POSITIVE
+2026-08-03,NL,Noord-Brabant,81.3,0.489,CRITICAL,1,2026-08-07,NVWA Reference Lab,CONFIRMED_POSITIVE
+2026-08-03,USA,California,21.4,0.312,LOW,0,2026-08-10,CDFA Avian Health,CONFIRMED_NEGATIVE
+2026-08-03,USA,Texas,38.2,0.391,MODERATE,0,2026-08-11,Texas A&M Vet Lab,CONFIRMED_NEGATIVE
+2026-08-03,IN,Kerala,8.9,0.210,LOW,0,2026-08-10,DAHD State Vet Center,CONFIRMED_NEGATIVE
+2026-08-03,IN,Uttar Pradesh,19.8,0.245,LOW,0,2026-08-11,IVRI Bareilly Lab,CONFIRMED_NEGATIVE
+2026-08-03,VN,Đồng Nai,18.1,0.248,LOW,0,2026-08-10,Regional Animal Health Office,CONFIRMED_NEGATIVE
+2026-08-03,VN,Quảng Ninh,26.5,0.274,LOW,0,2026-08-11,DAH Sub-Department,CONFIRMED_NEGATIVE
