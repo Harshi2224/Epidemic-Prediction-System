@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000">
+  <style>
+    .bg { fill: #f7f9fc; } .card { fill: #ffffff; stroke: #d7e0ec; stroke-width: 2; }
+    .title { font: 700 36px Arial, sans-serif; fill: #102a43; } .sub { font: 400 19px Arial, sans-serif; fill: #486581; }
+    .head { font: 700 20px Arial, sans-serif; fill: #243b53; } .label { font: 400 19px Arial, sans-serif; fill: #334e68; }
+    .value { font: 700 25px Arial, sans-serif; fill: #102a43; } .small { font: 400 16px Arial, sans-serif; fill: #627d98; }
+    .good { fill: #0f766e; } .warn { fill: #b45309; } .line { stroke: #d9e2ec; stroke-width: 1; }
+  </style>
+  <rect class="bg" width="1400" height="1000"/>
+  <text x="70" y="76" class="title">Model D — Validated Checkpoint Inference Metrics</text>
+  <text x="70" y="110" class="sub">Five frozen HGT-GRU checkpoints • chronological test snapshots 260–343 • 14,112 region-weeks • 806 positives</text>
+
+  <rect x="70" y="150" width="1260" height="198" rx="16" class="card"/>
+  <text x="100" y="194" class="head">Generated inference versus stored predictions</text>
+  <line x1="100" y1="214" x2="1300" y2="214" class="line"/>
+  <text x="110" y="258" class="label">Score correlation</text><text x="110" y="294" class="value good">0.9900</text>
+  <text x="410" y="258" class="label">Mean absolute error</text><text x="410" y="294" class="value">0.00800</text>
+  <text x="760" y="258" class="label">Maximum absolute difference</text><text x="760" y="294" class="value warn">0.08931</text>
+  <text x="1100" y="258" class="label">Exact repeat difference</text><text x="1100" y="294" class="value good">0.0</text>
+  <text x="100" y="328" class="small">The regenerated scores are strongly aligned but not byte-identical to the stored master CSV.</text>
+
+  <rect x="70" y="380" width="790" height="382" rx="16" class="card"/>
+  <text x="100" y="424" class="head">Strict point-wise checkpoint metrics</text>
+  <text x="100" y="456" class="small">Country-specific stored decision thresholds; generated ensemble scores</text>
+  <line x1="100" y1="478" x2="830" y2="478" class="line"/>
+  <text x="110" y="526" class="label">Precision</text><text x="350" y="526" class="value">0.2669</text>
+  <text x="110" y="578" class="label">Recall</text><text x="350" y="578" class="value">0.4715</text>
+  <text x="110" y="630" class="label">F1 score</text><text x="350" y="630" class="value">0.3408</text>
+  <text x="520" y="526" class="label">ROC-AUC</text><text x="700" y="526" class="value good">0.8482</text>
+  <text x="520" y="578" class="label">PR-AUC</text><text x="700" y="578" class="value">0.2777</text>
+  <text x="100" y="704" class="small">Confusion matrix [TN, FP, FN, TP]: [12,262, 1,044, 426, 380]</text>
+  <text x="100" y="734" class="small">Class imbalance: 806 / 14,112 positives (5.71%).</text>
+
+  <rect x="890" y="380" width="440" height="382" rx="16" class="card"/>
+  <text x="920" y="424" class="head">Lag-one-outbreak baseline</text>
+  <text x="920" y="456" class="small">Same graph/test labels</text>
+  <line x1="920" y1="478" x2="1300" y2="478" class="line"/>
+  <text x="920" y="526" class="label">Precision</text><text x="1170" y="526" class="value">0.2964</text>
+  <text x="920" y="578" class="label">Recall</text><text x="1170" y="578" class="value">0.2990</text>
+  <text x="920" y="630" class="label">F1 score</text><text x="1170" y="630" class="value">0.2977</text>
+  <text x="920" y="682" class="label">ROC-AUC / PR-AUC</text><text x="1170" y="682" class="value">0.6280 / 0.1287</text>
+
+  <rect x="70" y="794" width="1260" height="132" rx="16" class="card"/>
+  <text x="100" y="840" class="head">Validation status</text>
+  <text x="100" y="875" class="label">All 5 checkpoints loaded; 57,792 predictions generated twice; both runs were exactly identical.</text>
+  <text x="100" y="906" class="small">The existing terminal demo was validated separately and is CSV-based display, not model inference.</text>
+  <text x="70" y="970" class="small">Generated 17 Oct 2026 • Model D Production Package</text>
+</svg>
