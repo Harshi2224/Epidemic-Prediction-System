@@ -1,0 +1,40 @@
+{
+  "evaluation": "rolling_origin_one_week_ahead_persistence_input_scenario",
+  "first_target_week": "2025-08-11",
+  "last_target_week": "2026-08-03",
+  "target_weeks": 52,
+  "region_week_rows": 8736,
+  "ensemble_members": 5,
+  "positive_rate": 0.054716117216117216,
+  "model": {
+    "n": 8736,
+    "positive_rate": 0.054716117216117216,
+    "brier_score": 0.09488857588075411,
+    "roc_auc": 0.8363050512195097,
+    "average_precision": 0.2638747565475601,
+    "precision_at_0_5": 0.3850574712643678,
+    "recall_at_0_5": 0.1401673640167364,
+    "predicted_positive_rate_at_0_5": 0.019917582417582416
+  },
+  "historical_prevalence_baseline": {
+    "n": 8736,
+    "positive_rate": 0.054716117216117216,
+    "brier_score": 0.05209780161894283,
+    "roc_auc": 0.43722329355279677,
+    "average_precision": 0.043706111770562925,
+    "precision_at_0_5": 0.0,
+    "recall_at_0_5": 0.0,
+    "predicted_positive_rate_at_0_5": 0.0
+  },
+  "last_label_persistence_baseline": {
+    "n": 8736,
+    "positive_rate": 0.054716117216117216,
+    "brier_score": 0.07451923076923077,
+    "roc_auc": 0.6403034055476571,
+    "average_precision": 0.16042086249146606,
+    "precision_at_0_5": 0.31941544885177453,
+    "recall_at_0_5": 0.3200836820083682,
+    "predicted_positive_rate_at_0_5": 0.05483058608058608
+  },
+  "warning": "Retrospective scenario backtest only. Future covariates are held at origin values; results do not validate current-date forecasts."
+}
