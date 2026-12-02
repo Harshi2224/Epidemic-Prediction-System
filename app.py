@@ -12,6 +12,7 @@ from datetime import datetime, date, timedelta
 import json
 import re
 import subprocess
+import sys
 
 import pandas as pd
 import streamlit as st
@@ -65,6 +66,30 @@ st.set_page_config(
 )
 
 ROOT = Path(__file__).resolve().parent
+
+
+def _resolve_pipeline_python() -> str:
+    """Return a working Python interpreter with torch installed for pipeline runs."""
+    candidates = [
+        Path(sys.executable),
+        ROOT / ".venv_model/Scripts/python.exe",
+        ROOT / ".venv_model/bin/python",
+    ]
+    for candidate in candidates:
+        if not candidate.exists():
+            continue
+        try:
+            probe = subprocess.run(
+                [str(candidate), "-c", "import torch"],
+                capture_output=True,
+                text=True,
+                timeout=15,
+            )
+            if probe.returncode == 0:
+                return str(candidate)
+        except Exception:
+            continue
+    return sys.executable
 
 PREDICTIONS = ROOT / "data/processed/model_d/model_d_test_predictions_calibrated_master.csv"
 GEO = ROOT / "data/processed/model_d/region_geography_mapping.csv"
@@ -1195,20 +1220,22 @@ if page == "Home":
         if current_monday_ts in available_dates:
             home_date = current_monday_ts
         else:
-            # Auto-ingest current Monday if not yet generated
-            try:
-                py_exe = ROOT / ".venv_model/Scripts/python.exe"
-                pipe_script = ROOT / "scripts/run_live_ingestion_pipeline.py"
-                proc = subprocess.run(
-                    [str(py_exe), str(pipe_script), "--target-date", current_monday.isoformat()],
-                    cwd=str(ROOT), capture_output=True, text=True, timeout=90
-                )
-                if proc.returncode == 0:
-                    st.cache_data.clear()
-                    st.cache_resource.clear()
-                    st.rerun()
-            except Exception:
-                pass
+            # Auto-ingest current Monday once per session if not yet generated
+            if not st.session_state.get("auto_ingest_attempted"):
+                st.session_state["auto_ingest_attempted"] = True
+                try:
+                    py_exe = _resolve_pipeline_python()
+                    pipe_script = ROOT / "scripts/run_live_ingestion_pipeline.py"
+                    proc = subprocess.run(
+                        [str(py_exe), str(pipe_script), "--target-date", current_monday.isoformat()],
+                        cwd=str(ROOT), capture_output=True, text=True, timeout=45
+                    )
+                    if proc.returncode == 0:
+                        st.cache_data.clear()
+                        st.cache_resource.clear()
+                        st.rerun()
+                except Exception:
+                    pass
             past_dates = [d for d in available_dates if d <= current_monday_ts]
             home_date = max(past_dates) if past_dates else max(available_dates)
 
@@ -1504,7 +1531,7 @@ elif page == "Surveillance map & regional risk":
                             st.write(f"2. Propagating spatiotemporal graph state across all 168 surveillance units...")
                             st.write(f"3. Running 5-seed Control A ensemble inference...")
                             st.write(f"4. Computing Input × Gradient factor attributions (XAI)...")
-                            py_exe = ROOT / ".venv_model/Scripts/python.exe"
+                            py_exe = _resolve_pipeline_python()
                             pipe_script = ROOT / "scripts/run_live_ingestion_pipeline.py"
                             proc = subprocess.run(
                                 [str(py_exe), str(pipe_script), "--target-date", chosen_target.isoformat()],
