@@ -1,0 +1,23 @@
+# Virtual environments
+.venv/
+.venv_broken/
+.venv_model/
+venv/
+env/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Large binary wheels & install logs
+*.whl
+pip-install.log
+pip-install.err.log
+
+# Local tooling & OS files
+.claude/
+.DS_Store
+Thumbs.db
